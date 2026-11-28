@@ -1,7 +1,7 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.UI;
 
 public class GenericGun : MonoBehaviour
 {
@@ -26,10 +26,15 @@ public class GenericGun : MonoBehaviour
 
 
     // ADDED //
+    [Header("------SHOTING------")]
     InputSystem_Actions input;
     public float TimerShoot;
     public float TimerReload;
-
+    [Header("------AIM------")]
+    public LayerMask layersDetect;
+    public float RealAimDistance;
+    public Image _Aim;
+    public Camera _camera;
 
     private void Start()
     {
@@ -44,6 +49,20 @@ public class GenericGun : MonoBehaviour
     {
         transform.localPosition = Vector3.Lerp(transform.localPosition, originalPosition, positionRecover * Time.deltaTime);
         transform.localRotation = Quaternion.Lerp(transform.localRotation, originalRotation, rotationRecover * Time.deltaTime);
+
+
+
+        // REAL AIM POSITION S//
+        RaycastHit hit;
+        Debug.DrawRay(firePoint.position, firePoint.localEulerAngles * RealAimDistance, Color.red);
+        if (Physics.Raycast(firePoint.position, firePoint.forward, out hit, RealAimDistance, layersDetect))
+        {
+            _Aim.rectTransform.position = RectTransformUtility.WorldToScreenPoint(_camera, new Vector3(hit.point.x, hit.point.y, 0));
+        }
+        else
+        {
+            _Aim.rectTransform.position = RectTransformUtility.WorldToScreenPoint(_camera, firePoint.forward);
+        }
 
 
 
@@ -64,7 +83,6 @@ public class GenericGun : MonoBehaviour
             {
                 // WHILE IS PRESSED, ADD TO TIMER
                 TimerShoot += Time.deltaTime;
-
                 // IF TIMER MEETS FIRE RATE, SHOOT AND RESET TIMER
                 if (TimerShoot >= fireRate)
                 {
@@ -73,7 +91,7 @@ public class GenericGun : MonoBehaviour
                 }
             }
             // IF IS RELEASED, RESET TIMER
-            else if (input.Player.Shoot.WasCompletedThisFrame()) 
+            else if (input.Player.Shoot.WasCompletedThisFrame())
             {
                 TimerShoot = 0;
             }

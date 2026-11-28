@@ -11,8 +11,7 @@ public class CameraCollisionController : MonoBehaviour
     public Vector3 RayDirection;
 
 
-
-    private void Update()
+    private void FixedUpdate()
     {
         // SET DIRECCTION TO CAMERA POSITION
         RayDirection = _camera.transform.position - transform.position;
@@ -22,14 +21,12 @@ public class CameraCollisionController : MonoBehaviour
         // SET SPHERE CAST
         RaycastHit hit;
         Debug.DrawRay(transform.position, RayDirection, Color.red);
-        Physics.SphereCast(transform.position, SphereRadius, RayDirection, out hit, RayDistance, DetectLayers);
         if (Physics.SphereCast(transform.position, SphereRadius, RayDirection, out hit, RayDistance, DetectLayers))
         {
 
             Debug.DrawRay(transform.position, RayDirection, Color.green);
 
             _camera.transform.position = hit.point;
-
         }
 
     }

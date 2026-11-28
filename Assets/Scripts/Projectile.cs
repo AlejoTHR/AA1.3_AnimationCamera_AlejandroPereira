@@ -50,8 +50,9 @@ public class Projectile : MonoBehaviour
             // CHECKING IF HAS RIGIDBODY
             hit.rigidbody?.AddForceAtPosition(rb.linearVelocity * rb.mass * collisionForceMultiplier, this.transform.position);
 
+
+
             // HOLES //
-            // CHECK IN CLASS
             GameObject newHole = Instantiate(BulletHole, hit.point, hit.collider.transform.rotation, hit.collider.gameObject.transform);
             // HOLE FACES IMPACTED OBJECT'S NORMAL
             transform.right = hit.normal;

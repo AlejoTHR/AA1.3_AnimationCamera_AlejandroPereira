@@ -2763,6 +2763,7 @@ GameObject:
   m_Component:
   - component: {fileID: 384940101}
   - component: {fileID: 384940102}
+  - component: {fileID: 384940103}
   m_Layer: 0
   m_Name: Camera Rotator
   m_TagString: Untagged
@@ -2802,6 +2803,25 @@ MonoBehaviour:
   SensibilityY: 1
   _cameraTrsfm: {fileID: 963194228}
   _player: {fileID: 1089316526}
+--- !u!114 &384940103
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 384940100}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15ce8f9b89f699b42ba39dfaffd3d85c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraCollisionController
+  _camera: {fileID: 963194227}
+  SphereRadius: 0.4
+  RayDistance: 1
+  DetectLayers:
+    serializedVersion: 2
+    m_Bits: 23
+  RayDirection: {x: 0, y: 0, z: 0}
 --- !u!1 &421517609
 GameObject:
   m_ObjectHideFlags: 0
@@ -17073,6 +17093,12 @@ MonoBehaviour:
   knockbackRotation: {x: 35, y: 5, z: 5}
   TimerShoot: 0
   TimerReload: 0
+  layersDetect:
+    serializedVersion: 2
+    m_Bits: 55
+  RealAimDistance: 1000
+  _Aim: {fileID: 762867592}
+  _camera: {fileID: 963194227}
 --- !u!54 &1780671018
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -20013,7 +20039,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2120384275}
-  - component: {fileID: 2120384276}
   m_Layer: 3
   m_Name: CameraFollow
   m_TagString: Untagged
@@ -20036,25 +20061,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 384940101}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2120384276
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2120384274}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 15ce8f9b89f699b42ba39dfaffd3d85c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CameraCollisionController
-  _camera: {fileID: 963194227}
-  SphereRadius: 0.5
-  RayDistance: 1
-  DetectLayers:
-    serializedVersion: 2
-    m_Bits: 23
-  RayDirection: {x: 0, y: 0, z: 0}
 --- !u!1 &2120774273
 GameObject:
   m_ObjectHideFlags: 0

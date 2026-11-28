@@ -8,9 +8,8 @@ public class CameraControl : MonoBehaviour
     public float followPosition;
     public float followRotation;
 
-    private void Update()
+    private void LateUpdate()
     {
-        
         // FOLLOW OBJECT POSITION
         transform.position = Vector3.Lerp(transform.position, cameraTarget.position + positionOffset, followPosition);
         // FOLLOW OBJECT ROTATIO
