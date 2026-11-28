@@ -1,6 +1,3 @@
-using Mono.Cecil;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody))]
@@ -60,9 +57,12 @@ public class CharacterMover : MonoBehaviour
     void Velocity()
     {
         velocity = transform.InverseTransformDirection((transform.position - lastPos) / Time.fixedDeltaTime);
+        
+        
         velocityRotation = Quaternion.Inverse(lastRot) * transform.rotation;
         float _velocityAngular;
         Vector3 _velocityAxis;
+
         velocityRotation.ToAngleAxis(out _velocityAngular, out _velocityAxis);
         velocityAngular = _velocityAngular / Time.fixedDeltaTime;
         velocityAxis = _velocityAxis;

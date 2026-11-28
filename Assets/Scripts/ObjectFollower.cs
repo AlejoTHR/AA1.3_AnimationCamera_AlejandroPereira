@@ -17,5 +17,7 @@ public class ObjectFollower : MonoBehaviour
         {
             transform.position = follow.position + offset;
         }
+
+
     }
 }

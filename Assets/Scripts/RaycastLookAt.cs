@@ -1,7 +1,6 @@
-using System.Collections;
-using System.Collections.Generic;
+using System.Runtime.ExceptionServices;
 using UnityEngine;
-using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 public class RaycastLookAt : MonoBehaviour
 {
@@ -21,6 +20,7 @@ public class RaycastLookAt : MonoBehaviour
         {
             lookingAt = transform.position + transform.forward * maxDistance;
         }
+
     }
 
 
