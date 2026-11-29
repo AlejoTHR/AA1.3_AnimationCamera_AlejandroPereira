@@ -1,33 +1,30 @@
+using UnityEditor.Rendering;
 using UnityEngine;
 
 public class CameraCollisionController : MonoBehaviour
 {
     [Header("------COLLISION------")]
     public Camera _camera;
+
     public float SphereRadius;
     public float RayDistance;
     public LayerMask DetectLayers;
 
-    public Vector3 RayDirection;
-
 
     private void FixedUpdate()
     {
-        // SET DIRECCTION TO CAMERA POSITION
-        RayDirection = _camera.transform.position - transform.position;
-        // SET DIRECCTION TO WORLD POSITION (transform is child of an object)
-        transform.InverseTransformDirection(RayDirection);
-
-        // SET SPHERE CAST
+        //INCOMPLETE
         RaycastHit hit;
-        Debug.DrawRay(transform.position, RayDirection, Color.red);
-        if (Physics.SphereCast(transform.position, SphereRadius, RayDirection, out hit, RayDistance, DetectLayers))
+        Debug.DrawRay(transform.position, _camera.transform.position - transform.position); // DEBUG SPEHRECAST
+        if (Physics.SphereCast(transform.position, SphereRadius, _camera.transform.position - transform.position, out hit, RayDistance, DetectLayers))
         {
-
-            Debug.DrawRay(transform.position, RayDirection, Color.green);
-
             _camera.transform.position = hit.point;
         }
+        else
+        {
+
+        }
+
 
     }
     private void OnDrawGizmos()

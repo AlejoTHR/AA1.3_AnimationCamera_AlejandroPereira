@@ -11,10 +11,9 @@ public class CameraRotator : MonoBehaviour
     private float MousePosY;
     public float SensibilityX;
     public float SensibilityY;
-    private float AngleMin = -60;
-    private float AngleMax = 60;
-    public Transform _cameraTrsfm;
-    public Transform _player;
+    public float AngleMin = -60;
+    public float AngleMax = 60;
+
     private void Start()
     {
         // ENABLE INPUT SYSTEM
@@ -37,8 +36,8 @@ public class CameraRotator : MonoBehaviour
 
 
         // ROTATES CAMERA
-        transform.localEulerAngles = new Vector3(MousePosY, 0, 0);
-        _player.Rotate(new Vector3(0, MousePosX, 0));
+        transform.localEulerAngles = new Vector3(MousePosY, transform.localEulerAngles.y, 0);
+        transform.Rotate(new Vector3(transform.localEulerAngles.x, MousePosX,0));
     }
 
 

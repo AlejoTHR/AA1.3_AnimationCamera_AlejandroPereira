@@ -35,6 +35,7 @@ public class GenericGun : MonoBehaviour
     public float RealAimDistance;
     public Image _Aim;
     public Camera _camera;
+    public GameObject[] BulletPool;
 
     private void Start()
     {
