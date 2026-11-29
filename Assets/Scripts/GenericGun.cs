@@ -52,16 +52,17 @@ public class GenericGun : MonoBehaviour
 
 
 
-        // REAL AIM POSITION S//
+        // REAL AIM POSITION //
         RaycastHit hit;
-        Debug.DrawRay(firePoint.position, firePoint.localEulerAngles * RealAimDistance, Color.red);
-        if (Physics.Raycast(firePoint.position, firePoint.forward, out hit, RealAimDistance, layersDetect))
+        transform.InverseTransformDirection(firePoint.position); // SET TO WOLRD POSITION
+        Debug.DrawRay(firePoint.position, firePoint.forward * RealAimDistance, Color.red);
+        if (Physics.Raycast(firePoint.position, firePoint.forward, out hit, RealAimDistance, layersDetect)) // IF HITS SOMETHING; AIM
         {
-            _Aim.rectTransform.position = RectTransformUtility.WorldToScreenPoint(_camera, new Vector3(hit.point.x, hit.point.y, 0));
+            _Aim.rectTransform.position = RectTransformUtility.WorldToScreenPoint(_camera, hit.point); // LOCATES 3D HIT WORLD LOCATION TO UI POSITION
         }
-        else
+        else // IF NOT HITS; AIM IN GENERAL DIRECTION
         {
-            _Aim.rectTransform.position = RectTransformUtility.WorldToScreenPoint(_camera, firePoint.forward);
+            _Aim.rectTransform.position = RectTransformUtility.WorldToScreenPoint(_camera, firePoint.forward * RealAimDistance);// LOCATES 3D WORLD DIRECTION TO UI POSITION
         }
 
 
