@@ -45,17 +45,14 @@ public class Projectile : MonoBehaviour
 
     void Hitted(RaycastHit hit)
     {
-        if (hit.collider)
+        if (hit.collider) // SETTED TO COLLIDER ISTEAD OF RIGIDBODY
         {
             // CHECKING IF HAS RIGIDBODY
             hit.rigidbody?.AddForceAtPosition(rb.linearVelocity * rb.mass * collisionForceMultiplier, this.transform.position);
 
-
-
             // HOLES //
-            GameObject newHole = Instantiate(BulletHole, hit.point, hit.collider.transform.rotation, hit.collider.gameObject.transform);
-            // HOLE FACES IMPACTED OBJECT'S NORMAL
-            transform.right = hit.normal;
+            GameObject newHole = Instantiate(BulletHole, hit.point, Quaternion.Euler(hit.normal), hit.collider.gameObject.transform);
+            newHole.transform.forward = hit.normal; /// SETS HOLE FACE ROTATION TO IMPACT SURFACE'S NORMAL VECTOR
         }
         Destroy(gameObject);
     }
